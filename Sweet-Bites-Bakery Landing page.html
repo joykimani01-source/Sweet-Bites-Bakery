@@ -1,0 +1,183 @@
+<DOCTYPE html>
+  <html>
+    <head>
+  <style>
+    body {
+      font-family: tahoma;
+      text-align: center;
+    }
+    header {
+      letter-spacing: 6px;
+      background-color: royalblue;
+      padding: 20px;
+      color: white;
+    }
+    h2 {
+      font-size: 2em;
+      width: 100%;
+    }
+    section {
+      padding: 30px;
+      margin-bottom: 40px;
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .card {
+      border: 1px solid #ccc;
+      background-color: ivory;
+      margin: 25px;
+      padding: 25px;
+      box-shadow: 6px 6px 6px rgba(0, 0, 0, 0.3);
+    }
+    .icons {
+      font-size: 8em;
+      padding: 25px;
+    }
+    button, .button {
+      background: royalblue;
+      border: 0;
+      color: white;
+      padding: 10px;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    #my-order{
+    background-color: #29C1C4;
+    padding: 25px;
+    display: none;
+    }
+    footer{
+    padding:30px;
+    background:grey;
+    }
+    @media (min-width: 50em) {
+      .card {
+        flex-basis: 325px;
+      }
+      header h1 {
+        font-size: 5em;
+      }
+    }
+    td{
+    padding: 10px;
+    }
+    table{
+    margin: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Sweet Bites inc.</h1>
+    <h4>Cute Cupcakes for Best Besties</h4>
+  </header>
+  <section>
+    <h2>WELCOME:</h2>
+    <p>VISION: To create beautiful cupcakes for clients in the Randburg area</p>
+    <br><br>
+    <p>ABOUT US: Founded in 2018, by Thandi Ndlovu. We've served over 100 clients and delivered over 10,000 tasty treats.</p>
+  </section>
+  
+  <section class="container">
+    <h2>SERVICES:</h2>
+    <article class="card">
+      <div class="icons"> &#10084;</div>
+      <h3>Cupcakes </h3>
+      <p>Beautifullly decorated and delicious cupcakes perfect for celebrating birthdays and weddings.</p>
+      <button> Contact </button>
+    </article>
+    <article class="card">
+      <div class="icons"> &#10084;</div>
+      <h3>Sweet Bites </h3>
+      <p>We create delicious, beautifully decorated cupcakes for every accasion.</p>
+      <button> Contact </button>
+    </article>
+  </section>
+
+<section class="container" style="background-color:deeppink;">
+    <h2>OUR TEAM:</h2>
+    <article class="card">
+      <div class="icons"> &#10045;</div>
+      <h3>Sweet Bites </h3>
+      <p>Behind every cupcake is a team full of love, creativity, and a little frosting.</p>
+      <button> Say hi </button>
+    </article>
+    <article class="card">
+      <div class="icons"> &#10045;</div>
+      <h3>Sweet Bites </h3>
+      <p>Behind every cupcake is a team full of love, creativity, and a little frosting.</p>
+      <button> Say hi </button>
+    </article>
+  </section>
+  
+<section>
+<h2>MY ORDER FORM:</h2>
+<form id="my-form"><table>
+<tr>
+<td>Name: </td>
+<td><input type="text" size="25" name="my-name"></td>
+</tr>
+
+<tr>
+<td>Address: </td>
+<td><input type="text" size="25" name="my-address"></td>
+</tr>
+
+<tr>
+<td>Favorite drink:</td>
+<td><select name="my-drink">
+<option>Milk</option>
+<option>Coffee</option>
+<option>Tea</option>
+</td>
+</tr>
+
+<tr>
+<td>Quantity: </td>
+<td> <input type="number" name="my-qty" value="1" min="1" max="5"> <small>(max 5)</small></td>
+</tr>
+<br>
+
+<tr>
+<td colspan="2"><input class="button" type="button" value="Process Order" onclick="placeOrder();">
+<input class="button" type="reset" value="Clear">
+</td>
+</tr>
+</table>
+</form>
+<div id="my-order"></div>
+</section>
+<div class="footer"><h3>Thanks for visiting</h3>
+<div class="container">
+<article class="card"><h3>Get in touch.</h3>
+<p>Probably the best place to buy cupcakes in all of Joburg.</p>
+</article>
+<article class="card"><h3>Contact Us:</h3>
+<p>We would love to hear from you. <br> Call or email us.<br> Mobile: 072345633// Tel: 0123433432
+</article>
+</div> &copy; 2021 My business
+</div>
+<script>
+function placeOrder(){var orderForm = document.getElemntById("my-form");
+results= "<h3>Success</h3> Here is your order.";
+
+results += "<br>Name:" + orderForm.elements["my-name"].value;
+
+results += "<br>Address:" + orderForm.elements["my-address"].value;
+
+results += "<br>I like to order:" + orderForm.elements["my-drink"].value;
+
+results += "<br>Quantity:" + orderForm.elements["my-qty"].value;
+
+var orderresults = document.getElementById("my-order");
+orderResults.style.display="block";
+orderResults.innerHTML = results;
+
+}
+</script>
+</body>
+</html>
